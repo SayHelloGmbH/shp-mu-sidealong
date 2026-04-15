@@ -1,0 +1,14 @@
+{
+	"phpcs.enable": true,
+	"phpcs.standard": "phpcs.xml",
+	"phpcs.run": "onSave",
+	"phpcs.useCache": true,
+	"phpcbf.onsave": true,
+	"phpsab.standard": "phpcs.xml",
+	"phpsab.run": "onSave",
+	"phpsab.onsave": true,
+	"phpsab.debug": true,
+	"editor.codeActionsOnSave": {
+		"source.fixAll": "explicit"
+	}
+}
