@@ -41,12 +41,12 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			}
 
 			wp_nonce_field(self::AUTOUPDATE_NONCE_ACTION, self::AUTOUPDATE_NONCE_NAME);
-?>
+			?>
 			<h2><?php esc_html_e('Automatic update controls'); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
-						<?php esc_html_e('Show automatic update controls'); ?>
+			<?php esc_html_e('Show automatic update controls'); ?>
 					</th>
 					<td>
 						<label for="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>">
@@ -55,13 +55,13 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 								type="checkbox"
 								id="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>"
 								value="1"
-								<?php checked($this->userShowsControls($user->ID)); ?> />
-							<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.'); ?>
+			<?php checked($this->userShowsControls($user->ID)); ?> />
+			<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.'); ?>
 						</label>
 					</td>
 				</tr>
 			</table>
-<?php
+			<?php
 		}
 
 		public function saveField(int $user_id): void
@@ -122,8 +122,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 				return false;
 			}
 
-			if (
-				!current_user_can('update_core')
+			if (!current_user_can('update_core')
 				&& !current_user_can('update_plugins')
 				&& !current_user_can('update_themes')
 			) {
