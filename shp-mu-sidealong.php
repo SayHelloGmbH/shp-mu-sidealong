@@ -4,10 +4,15 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.0.0
+ * Version:           1.1.0
  */
 
 declare(strict_types=1);
+
+// Ensure automatic core updates are disabled unless explicitly set.
+if (!defined('WP_AUTO_UPDATE_CORE')) {
+	define('WP_AUTO_UPDATE_CORE', false);
+}
 
 if (!class_exists('ShpSidealongMuPlugin')) {
 	class ShpSidealongMuPlugin
@@ -41,12 +46,12 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			}
 
 			wp_nonce_field(self::AUTOUPDATE_NONCE_ACTION, self::AUTOUPDATE_NONCE_NAME);
-			?>
+?>
 			<h2><?php esc_html_e('Automatic update controls'); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
-			<?php esc_html_e('Show automatic update controls'); ?>
+						<?php esc_html_e('Show automatic update controls'); ?>
 					</th>
 					<td>
 						<label for="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>">
@@ -55,13 +60,13 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 								type="checkbox"
 								id="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>"
 								value="1"
-			<?php checked($this->userShowsControls($user->ID)); ?> />
-			<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.'); ?>
+								<?php checked($this->userShowsControls($user->ID)); ?> />
+							<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.'); ?>
 						</label>
 					</td>
 				</tr>
 			</table>
-			<?php
+<?php
 		}
 
 		public function saveField(int $user_id): void
@@ -122,7 +127,8 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 				return false;
 			}
 
-			if (!current_user_can('update_core')
+			if (
+				!current_user_can('update_core')
 				&& !current_user_can('update_plugins')
 				&& !current_user_can('update_themes')
 			) {
