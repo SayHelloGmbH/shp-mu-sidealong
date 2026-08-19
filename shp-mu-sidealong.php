@@ -4,7 +4,7 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.1.0
+ * Version:           1.2.0
  */
 
 declare(strict_types=1);
@@ -37,6 +37,8 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			add_action('admin_head-update-core.php', [$this, 'hideCoreAutoUpdateControls']);
 			add_action('admin_init', [$this, 'blockCoreAutoUpdateActions']);
 			add_action('wp_ajax_toggle_auto_updates', [$this, 'blockAjaxToggleRequest'], 0);
+
+			add_filter('block_editor_settings_all', [$this, 'disableResponsiveEditing']);
 		}
 
 		public function renderField(\WP_User $user): void
@@ -46,7 +48,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			}
 
 			wp_nonce_field(self::AUTOUPDATE_NONCE_ACTION, self::AUTOUPDATE_NONCE_NAME);
-?>
+			?>
 			<h2><?php esc_html_e('Automatic update controls'); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
@@ -66,7 +68,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 					</td>
 				</tr>
 			</table>
-<?php
+			<?php
 		}
 
 		public function saveField(int $user_id): void
@@ -127,8 +129,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 				return false;
 			}
 
-			if (
-				!current_user_can('update_core')
+			if (!current_user_can('update_core')
 				&& !current_user_can('update_plugins')
 				&& !current_user_can('update_themes')
 			) {
@@ -195,6 +196,18 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 		private function userShowsControls(int $user_id): bool
 		{
 			return '1' === (string) get_user_meta($user_id, self::AUTOUPDATE_USER_META_KEY, true);
+		}
+
+		/**
+		 * Disables responsive editing (WordPress 7.1)
+		 *
+		 * @param array $settings The unmodified settings
+		 * @return array
+		 */
+		public function disableResponsiveEditing(array $settings)
+		{
+			$settings['responsiveEditingEnabled'] = false;
+			return $settings;
 		}
 	}
 
