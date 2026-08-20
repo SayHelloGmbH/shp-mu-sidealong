@@ -1,10 +1,10 @@
 <?php
 /*
- * Plugin Name:       Sidealong
+ * Plugin Name:       Say Hello: Sidealong
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.2.0
+ * Version:           1.4.0
  */
 
 declare(strict_types=1);
@@ -12,6 +12,11 @@ declare(strict_types=1);
 // Ensure automatic core updates are disabled unless explicitly set.
 if (!defined('WP_AUTO_UPDATE_CORE')) {
 	define('WP_AUTO_UPDATE_CORE', false);
+}
+
+// Disallow the WP Admin file editor by default
+if (!defined('DISALLOW_FILE_EDIT')) {
+	define('DISALLOW_FILE_EDIT', true);
 }
 
 if (!class_exists('ShpSidealongMuPlugin')) {
