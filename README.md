@@ -2,17 +2,17 @@
 
 ## Purpose
 
-Adds Sidealong functionality to the site and provides a per-user option to show or hide automatic update controls in the WordPress admin.
+Sidealong adds lightweight, user-aware control over WordPress automatic update settings. It gives each user the choice to reveal or hide update controls in the admin, while keeping access protected by WordPress capabilities and secure preference saving.
 
 ## Current features
 
-- Adds Sidealong functionality to the site via a WordPress must-use plugin.
-- Renders a user profile field so each user can opt in to see automatic update controls.
+- Delivers Sidealong functionality as a WordPress must-use plugin.
+- Lets each user opt in to display automatic update controls in their profile.
 - Saves the preference securely with nonce verification.
-- Registers an ability for use with the WP Abilities API to gate UI and actions.
+- Integrates with the WP Abilities API to gate UI and actions cleanly.
 - Hides or blocks automatic-update UI/actions for users who do not opt in.
-- Restricts visibility of automatic update controls to users with the relevant WordPress capabilities (`update_core`, `update_plugins`, `update_themes`).
-- Works automatically once placed in the `wp-content/mu-plugins/` directory.
+- Respects WordPress capability checks for `update_core`, `update_plugins`, and `update_themes`.
+- Runs automatically when placed in `wp-content/mu-plugins/`.
 
 ## Usage
 
