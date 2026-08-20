@@ -40,7 +40,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 
 			add_filter('block_editor_settings_all', [$this, 'disableResponsiveEditing']);
 
-			add_action('admin_init', [$this, 'hideUpdateNag');
+			add_action('admin_init', [$this, 'hideUpdateNag']);
 			add_action('admin_bar_menu', [$this, 'hideAdminBarUpdateNode'], 999);
 		}
 
