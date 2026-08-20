@@ -39,6 +39,9 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			add_action('wp_ajax_toggle_auto_updates', [$this, 'blockAjaxToggleRequest'], 0);
 
 			add_filter('block_editor_settings_all', [$this, 'disableResponsiveEditing']);
+
+			add_action('admin_init', [$this, 'hideUpdateNag');
+			add_action('admin_bar_menu', [$this, 'hideAdminBarUpdateNode'], 999);
 		}
 
 		public function renderField(\WP_User $user): void
@@ -208,6 +211,15 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 		{
 			$settings['responsiveEditingEnabled'] = false;
 			return $settings;
+		}
+
+		public function hideUpdateNag(){
+			remove_action('admin_notices', 'update_nag', 3);
+			remove_action('network_admin_notices', 'update_nag', 3);
+		}
+
+		public function hideAdminBarUpdateNode($wp_admin_bar) {
+			$wp_admin_bar->remove_node('updates');
 		}
 	}
 
