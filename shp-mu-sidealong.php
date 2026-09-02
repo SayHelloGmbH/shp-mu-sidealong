@@ -4,7 +4,7 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.4.0
+ * Version:           1.4.1
  */
 
 declare(strict_types=1);
@@ -46,7 +46,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			add_filter('block_editor_settings_all', [$this, 'disableResponsiveEditing']);
 
 			add_action('admin_init', [$this, 'hideUpdateNag']);
-			add_action('admin_bar_menu', [$this, 'hideAdminBarUpdateNode'], 999);
+			add_action('admin_bar_menu', [$this, 'hideAdminBarElements'], 999);
 		}
 
 		public function renderField(\WP_User $user): void
@@ -223,8 +223,9 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			remove_action('network_admin_notices', 'update_nag', 3);
 		}
 
-		public function hideAdminBarUpdateNode($wp_admin_bar) {
+		public function hideAdminBarElements($wp_admin_bar) {
 			$wp_admin_bar->remove_node('updates');
+			$wp_admin_bar->remove_node('wp-logo');
 		}
 	}
 
