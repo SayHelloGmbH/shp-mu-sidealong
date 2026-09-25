@@ -2,14 +2,13 @@
 
 ## Purpose
 
-Sidealong adds lightweight, user-aware control over WordPress automatic update settings. It gives each user the choice to reveal or hide update controls in the admin, while keeping access protected by capability checks and the WP Abilities API.
+Sidealong adds lightweight, user-aware control over WordPress automatic update settings. It gives each user the choice to reveal or hide update controls in the admin, while keeping access protected by capability checks.
 
 ## Current features
 
 - Delivers Sidealong functionality as a WordPress must-use plugin.
 - Lets each user opt in to display automatic update controls in their profile.
 - Saves the preference securely with nonce verification.
-- Integrates with the WP Abilities API to gate UI and actions cleanly.
 - Hides or blocks automatic-update UI/actions for users who do not opt in.
 - Respects WordPress capability checks for `update_core`, `update_plugins`, and `update_themes`.
 - Runs automatically when placed in `wp-content/mu-plugins/`.
@@ -59,11 +58,13 @@ The plugin automatically sets two WordPress constants if not already defined:
 
 No additional configuration is required beyond placing the plugin in `wp-content/mu-plugins/`.
 
-### Abilities API
+### Permission checks
 
-The plugin exposes an ability name used internally:
+The plugin checks permissions directly rather than through the WP Abilities API. Looking an ability up via `wp_get_ability()` before `rest_api_init` (e.g. on `admin_init`) stops the MCP adapter bundled with Elementor from registering its own abilities, which causes "ability not found" notices.
 
-- `shp-mu/show-autoupdate-controls` — Determines whether the current user may see and use automatic update controls. This ability is read-only, non-destructive, and idempotent.
+### Translations
+
+Strings use the `shp-mu-sidealong` text domain. Translation files go in `shp-mu-sidealong/languages/` (e.g. `shp-mu-sidealong-de_DE.mo`).
 
 ## Files
 

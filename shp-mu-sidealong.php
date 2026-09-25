@@ -4,10 +4,13 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.4.1
+ * Version:           1.4.2
+ * Text Domain:       shp-mu-sidealong
  */
 
 declare(strict_types=1);
+
+namespace SayHello\MustUse;
 
 // Ensure automatic core updates are disabled unless explicitly set.
 if (!defined('WP_AUTO_UPDATE_CORE')) {
@@ -19,22 +22,21 @@ if (!defined('DISALLOW_FILE_EDIT')) {
 	define('DISALLOW_FILE_EDIT', true);
 }
 
-if (!class_exists('ShpSidealongMuPlugin')) {
-	class ShpSidealongMuPlugin
+if (!class_exists(Sidealong::class)) {
+	class Sidealong
 	{
-		private const AUTOUPDATE_ABILITY_NAME = 'shp-mu/show-autoupdate-controls';
 		private const AUTOUPDATE_USER_META_KEY = 'shp_show_autoupdate_controls';
 		private const AUTOUPDATE_NONCE_ACTION = 'shp_save_autoupdate_controls';
 		private const AUTOUPDATE_NONCE_NAME = 'shp_autoupdate_controls_nonce';
 
 		public function run(): void
 		{
+			add_action('init', [$this, 'loadTextdomain']);
+
 			add_action('show_user_profile', [$this, 'renderField']);
 			add_action('edit_user_profile', [$this, 'renderField']);
 			add_action('personal_options_update', [$this, 'saveField']);
 			add_action('edit_user_profile_update', [$this, 'saveField']);
-
-			add_action('wp_abilities_api_init', [$this, 'registerAbility']);
 
 			add_filter('plugins_auto_update_enabled', [$this, 'filterAutoUpdateUi']);
 			add_filter('themes_auto_update_enabled', [$this, 'filterAutoUpdateUi']);
@@ -49,6 +51,11 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			add_action('admin_bar_menu', [$this, 'hideAdminBarElements'], 999);
 		}
 
+		public function loadTextdomain(): void
+		{
+			load_muplugin_textdomain('shp-mu-sidealong', basename(__DIR__) . '/languages');
+		}
+
 		public function renderField(\WP_User $user): void
 		{
 			if (!current_user_can('edit_user', $user->ID)) {
@@ -57,11 +64,11 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 
 			wp_nonce_field(self::AUTOUPDATE_NONCE_ACTION, self::AUTOUPDATE_NONCE_NAME);
 			?>
-			<h2><?php esc_html_e('Automatic update controls'); ?></h2>
+			<h2><?php esc_html_e('Automatic update controls', 'shp-mu-sidealong'); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
-						<?php esc_html_e('Show automatic update controls'); ?>
+						<?php esc_html_e('Show automatic update controls', 'shp-mu-sidealong'); ?>
 					</th>
 					<td>
 						<label for="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>">
@@ -71,7 +78,7 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 								id="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>"
 								value="1"
 								<?php checked($this->userShowsControls($user->ID)); ?> />
-							<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.'); ?>
+							<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.', 'shp-mu-sidealong'); ?>
 						</label>
 					</td>
 				</tr>
@@ -86,52 +93,20 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			}
 
 			$nonce = $_POST[self::AUTOUPDATE_NONCE_NAME] ?? '';
-			if (!wp_verify_nonce(sanitize_text_field(wp_unslash($nonce)), self::AUTOUPDATE_NONCE_ACTION)) {
+			if (!is_string($nonce) || !wp_verify_nonce(sanitize_text_field(wp_unslash($nonce)), self::AUTOUPDATE_NONCE_ACTION)) {
 				return;
 			}
 
 			update_user_meta($user_id, self::AUTOUPDATE_USER_META_KEY, !empty($_POST[self::AUTOUPDATE_USER_META_KEY]) ? '1' : '0');
 		}
 
-		public function registerAbility(): void
-		{
-			wp_register_ability(
-				self::AUTOUPDATE_ABILITY_NAME,
-				[
-					'label' => __('Show Automatic Update Controls'),
-					'description' => __('Determines whether the current user may see and use automatic update controls in the WordPress admin.'),
-					'category' => 'user',
-					'execute_callback' => [$this, 'executeAbility'],
-					'permission_callback' => [$this, 'permissionCallback'],
-					'output_schema' => [
-						'type' => 'object',
-						'required' => ['allowed'],
-						'properties' => [
-							'allowed' => [
-								'type' => 'boolean',
-								'description' => __('Whether the current user may access automatic update controls.')
-							]
-						],
-						'additionalProperties' => false
-					],
-					'meta' => [
-						'annotations' => [
-							'readonly' => true,
-							'destructive' => false,
-							'idempotent' => true
-						],
-						'show_in_rest' => false
-					]
-				]
-			);
-		}
-
-		public function executeAbility(): array
-		{
-			return ['allowed' => true === $this->permissionCallback()];
-		}
-
-		public function permissionCallback(): bool
+		/**
+		 * Don't turn this into a WP Abilities API ability checked via wp_get_ability():
+		 * looking an ability up on admin_init and the auto-update filters initialises the
+		 * Abilities API before rest_api_init, so the MCP adapter bundled with Elementor
+		 * misses wp_abilities_api_init and logs "ability not found" notices.
+		 */
+		private function currentUserCanManageAutomaticUpdateControls(): bool
 		{
 			if (!is_user_logged_in()) {
 				return false;
@@ -167,12 +142,12 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 				return;
 			}
 
-			$action = isset($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
+			$action = isset($_GET['action']) && is_string($_GET['action']) ? sanitize_key(wp_unslash($_GET['action'])) : '';
 			if ('core-major-auto-updates-settings' !== $action) {
 				return;
 			}
 
-			wp_die(esc_html__('Sorry, you are not allowed to manage automatic update controls.'), 403);
+			wp_die(esc_html__('Sorry, you are not allowed to manage automatic update controls.', 'shp-mu-sidealong'), 403);
 		}
 
 		public function blockAjaxToggleRequest(): void
@@ -182,52 +157,40 @@ if (!class_exists('ShpSidealongMuPlugin')) {
 			}
 
 			wp_send_json_error(
-				['error' => __('Sorry, you are not allowed to manage automatic updates.')],
+				['error' => __('Sorry, you are not allowed to manage automatic updates.', 'shp-mu-sidealong')],
 				403
 			);
 		}
 
-		private function currentUserCanManageAutomaticUpdateControls(): bool
-		{
-			if (!function_exists('wp_get_ability')) {
-				return false;
-			}
-
-			$ability = wp_get_ability(self::AUTOUPDATE_ABILITY_NAME);
-			if (!$ability) {
-				return false;
-			}
-
-			return true === $ability->check_permissions();
-		}
-
 		private function userShowsControls(int $user_id): bool
 		{
-			return '1' === (string) get_user_meta($user_id, self::AUTOUPDATE_USER_META_KEY, true);
+			return '1' === get_user_meta($user_id, self::AUTOUPDATE_USER_META_KEY, true);
 		}
 
 		/**
 		 * Disables responsive editing (WordPress 7.1)
 		 *
-		 * @param array $settings The unmodified settings
-		 * @return array
+		 * @param array<string, mixed> $settings The unmodified settings
+		 * @return array<string, mixed>
 		 */
-		public function disableResponsiveEditing(array $settings)
+		public function disableResponsiveEditing(array $settings): array
 		{
 			$settings['responsiveEditingEnabled'] = false;
 			return $settings;
 		}
 
-		public function hideUpdateNag(){
+		public function hideUpdateNag(): void
+		{
 			remove_action('admin_notices', 'update_nag', 3);
 			remove_action('network_admin_notices', 'update_nag', 3);
 		}
 
-		public function hideAdminBarElements($wp_admin_bar) {
+		public function hideAdminBarElements(\WP_Admin_Bar $wp_admin_bar): void
+		{
 			$wp_admin_bar->remove_node('updates');
 			$wp_admin_bar->remove_node('wp-logo');
 		}
 	}
 
-	(new ShpSidealongMuPlugin())->run();
+	(new Sidealong())->run();
 }
