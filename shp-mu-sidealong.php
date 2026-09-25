@@ -4,7 +4,7 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.5.0
+ * Version:           1.5.1
  * Text Domain:       shp-mu-sidealong
  */
 
@@ -29,6 +29,11 @@ if (!class_exists(Sidealong::class)) {
 		private const AUTOUPDATE_NONCE_ACTION = 'shp_save_autoupdate_controls';
 		private const AUTOUPDATE_NONCE_NAME = 'shp_autoupdate_controls_nonce';
 
+		/**
+		 * Registers all hooks used by the plugin.
+		 *
+		 * @return void
+		 */
 		public function run(): void
 		{
 			add_action('init', [$this, 'loadTextdomain']);
@@ -51,11 +56,22 @@ if (!class_exists(Sidealong::class)) {
 			add_action('admin_bar_menu', [$this, 'hideAdminBarElements'], 999);
 		}
 
+		/**
+		 * Loads the plugin translations from the languages folder.
+		 *
+		 * @return void
+		 */
 		public function loadTextdomain(): void
 		{
 			load_muplugin_textdomain('shp-mu-sidealong', basename(__DIR__) . '/languages');
 		}
 
+		/**
+		 * Renders the automatic update controls opt-in field on the user profile screen.
+		 *
+		 * @param \WP_User $user The user whose profile is being edited.
+		 * @return void
+		 */
 		public function renderField(\WP_User $user): void
 		{
 			if (!current_user_can('edit_user', $user->ID)) {
@@ -86,6 +102,12 @@ if (!class_exists(Sidealong::class)) {
 			<?php
 		}
 
+		/**
+		 * Saves the automatic update controls opt-in when a user profile is updated.
+		 *
+		 * @param int $user_id The ID of the user being saved.
+		 * @return void
+		 */
 		public function saveField(int $user_id): void
 		{
 			if (!current_user_can('edit_user', $user_id)) {
@@ -101,10 +123,16 @@ if (!class_exists(Sidealong::class)) {
 		}
 
 		/**
+		 * Checks whether the current user may see and use the automatic update controls.
+		 * The user must be logged in, have at least one update capability and have
+		 * opted in on their profile.
+		 *
 		 * Don't turn this into a WP Abilities API ability checked via wp_get_ability():
 		 * looking an ability up on admin_init and the auto-update filters initialises the
 		 * Abilities API before rest_api_init, so the MCP adapter bundled with Elementor
 		 * misses wp_abilities_api_init and logs "ability not found" notices.
+		 *
+		 * @return bool
 		 */
 		private function currentUserCanManageAutomaticUpdateControls(): bool
 		{
@@ -122,11 +150,22 @@ if (!class_exists(Sidealong::class)) {
 			return $this->userShowsControls(get_current_user_id());
 		}
 
+		/**
+		 * Hides the plugin and theme auto-update toggles from users who may not use them.
+		 *
+		 * @param bool $enabled Whether the auto-update UI is enabled.
+		 * @return bool
+		 */
 		public function filterAutoUpdateUi(bool $enabled): bool
 		{
 			return $enabled && $this->currentUserCanManageAutomaticUpdateControls();
 		}
 
+		/**
+		 * Hides the core auto-update status on the Updates screen from users who may not use it.
+		 *
+		 * @return void
+		 */
 		public function hideCoreAutoUpdateControls(): void
 		{
 			if ($this->currentUserCanManageAutomaticUpdateControls()) {
@@ -136,6 +175,11 @@ if (!class_exists(Sidealong::class)) {
 			echo '<style>.auto-update-status{display:none !important;}</style>';
 		}
 
+		/**
+		 * Blocks changes to the core major auto-update setting by users who may not use it.
+		 *
+		 * @return void
+		 */
 		public function blockCoreAutoUpdateActions(): void
 		{
 			if ($this->currentUserCanManageAutomaticUpdateControls()) {
@@ -150,6 +194,12 @@ if (!class_exists(Sidealong::class)) {
 			wp_die(esc_html__('Sorry, you are not allowed to manage automatic update controls.', 'shp-mu-sidealong'), 403);
 		}
 
+		/**
+		 * Rejects AJAX requests to toggle plugin or theme auto-updates by users who may not use them.
+		 * Runs before the core handler, which is never reached when the request is rejected.
+		 *
+		 * @return void
+		 */
 		public function blockAjaxToggleRequest(): void
 		{
 			if ($this->currentUserCanManageAutomaticUpdateControls()) {
@@ -162,6 +212,12 @@ if (!class_exists(Sidealong::class)) {
 			);
 		}
 
+		/**
+		 * Checks whether a user has opted in to see the automatic update controls.
+		 *
+		 * @param int $user_id The user ID.
+		 * @return bool
+		 */
 		private function userShowsControls(int $user_id): bool
 		{
 			return '1' === get_user_meta($user_id, self::AUTOUPDATE_USER_META_KEY, true);
@@ -179,12 +235,23 @@ if (!class_exists(Sidealong::class)) {
 			return $settings;
 		}
 
+		/**
+		 * Removes the WordPress update notice from the admin screens.
+		 *
+		 * @return void
+		 */
 		public function hideUpdateNag(): void
 		{
 			remove_action('admin_notices', 'update_nag', 3);
 			remove_action('network_admin_notices', 'update_nag', 3);
 		}
 
+		/**
+		 * Removes the Updates and WordPress logo items from the admin bar.
+		 *
+		 * @param \WP_Admin_Bar $wp_admin_bar The admin bar instance.
+		 * @return void
+		 */
 		public function hideAdminBarElements(\WP_Admin_Bar $wp_admin_bar): void
 		{
 			$wp_admin_bar->remove_node('updates');
