@@ -31,7 +31,7 @@ Sidealong is the plugin Say Hello installs on the WordPress websites it looks af
 
 ## Installation
 
-1. Put the plugin folder in `wp-content/plugins/shp-mu-sidealong/`, either from a ZIP of a version tag or as a clone of the repository.
+1. Put the plugin folder in `wp-content/plugins/shp-sidealong/`, either from a ZIP of a version tag or as a clone of the repository.
 2. Activate the plugin. On a multisite network, activate it network-wide.
 
 ## Usage
@@ -43,7 +43,7 @@ Sidealong is the plugin Say Hello installs on the WordPress websites it looks af
 
 ## Updates
 
-The plugin is updated through WordPress's own plugin updates, from the GitHub repository in its `Update URI` header: <https://github.com/SayHelloGmbH/shp-mu-sidealong>.
+The plugin is updated through WordPress's own plugin updates, from the GitHub repository in its `Update URI` header: <https://github.com/SayHelloGmbH/shp-sidealong>.
 
 - **Versions**: Every version tag in the repository, such as `1.7.0`, is a release. The highest one is offered as the update once it is higher than the installed version. Tags that aren't plain version numbers are ignored; a leading `v` is allowed.
 - **Package**: The update is GitHub's source archive of that tag. The plugin renames the unpacked folder so the update replaces the installed plugin instead of being installed next to it. Development files (`.editorconfig`, `.vscode`, `phpcs.xml`) are left out of the archive by `.gitattributes`.
@@ -59,7 +59,7 @@ define('SHP_SIDEALONG_GITHUB_TOKEN', 'github_pat_…');
 ```
 
 - A fine-grained personal access token with no extra permissions is enough for a public repository. It raises the limit to 5,000 requests an hour.
-- The token is only sent to this repository's GitHub API URLs (`https://api.github.com/repos/SayHelloGmbH/shp-mu-sidealong/…`).
+- The token is only sent to this repository's GitHub API URLs (`https://api.github.com/repos/SayHelloGmbH/shp-sidealong/…`).
 - If the repository is ever made private again, the token needs read-only "Contents" permission for it, and every site needs one.
 
 ### Releasing a new version
@@ -67,7 +67,7 @@ define('SHP_SIDEALONG_GITHUB_TOKEN', 'github_pat_…');
 The repository uses git flow, with `main` for releases and `develop` for ongoing work.
 
 1. `git flow release start X.Y.Z` (or `git flow hotfix start X.Y.Z` for a fix to a release).
-2. Change the `Version:` header in `shp-mu-sidealong.php` to `X.Y.Z` and commit it.
+2. Change the `Version:` header in `shp-sidealong.php` to `X.Y.Z` and commit it.
 3. `git flow release finish X.Y.Z` (or `git flow hotfix finish X.Y.Z`).
 4. `git push origin main develop --tags`.
 
@@ -88,7 +88,7 @@ The plugin checks permissions directly rather than through the WP Abilities API.
 
 ### Translations
 
-Strings use the `shp-mu-sidealong` text domain. Translation files go in `shp-mu-sidealong/languages/` (e.g. `shp-mu-sidealong-de_DE.mo`).
+Strings use the `shp-sidealong` text domain. Translation files go in `shp-sidealong/languages/` (e.g. `shp-sidealong-de_DE.mo`).
 
 ## Security
 
@@ -99,12 +99,12 @@ Strings use the `shp-mu-sidealong` text domain. Translation files go in `shp-mu-
 
 ## Development
 
-- `phpcs --standard=phpcs.xml shp-mu-sidealong.php src` checks the coding standard (PSR-2 with tabs).
-- `phpstan analyse -l max shp-mu-sidealong.php src` runs static analysis.
+- `phpcs --standard=phpcs.xml shp-sidealong.php src` checks the coding standard (PSR-2 with tabs).
+- `phpstan analyse -l max shp-sidealong.php src` runs static analysis.
 
 ## Files
 
-- `shp-mu-sidealong.php` — main plugin file.
+- `shp-sidealong.php` — main plugin file.
 - `src/Updater.php` — updates the plugin from GitHub.
 - `.gitattributes` — leaves development files out of the update packages.
 
