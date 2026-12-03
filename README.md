@@ -25,6 +25,10 @@ Sidealong is the plugin Say Hello installs on the WordPress websites it looks af
 
 - **Responsive editing disabled**: Disables responsive editing in the block editor.
 
+### Redirects
+
+- **Random content redirects disabled**: Disables WordPress redirects to random content.
+
 ### Media Library
 
 - **Alt text column**: Adds an "Alt text" column after the File column in the media library list view. Images without alt text show a dash; other file types leave the cell empty.
