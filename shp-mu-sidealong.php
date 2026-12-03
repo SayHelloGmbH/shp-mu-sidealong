@@ -4,11 +4,14 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.6.0
+ * Version:           1.6.1
  * Text Domain:       shp-mu-sidealong
  */
 
 declare(strict_types=1);
+
+// A single-file mu-plugin must both declare its class and run it.
+// phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
 
 namespace SayHello\MustUse;
 
