@@ -54,6 +54,9 @@ if (!class_exists(Sidealong::class)) {
 
 			add_action('admin_init', [$this, 'hideUpdateNag']);
 			add_action('admin_bar_menu', [$this, 'hideAdminBarElements'], 999);
+
+			add_filter('manage_media_columns', [$this, 'addAltTextColumn']);
+			add_action('manage_media_custom_column', [$this, 'renderAltTextColumn'], 10, 2);
 		}
 
 		/**
@@ -256,6 +259,55 @@ if (!class_exists(Sidealong::class)) {
 		{
 			$wp_admin_bar->remove_node('updates');
 			$wp_admin_bar->remove_node('wp-logo');
+		}
+
+		/**
+		 * Adds an Alt text column to the media library list view, after the File column.
+		 *
+		 * @param array<string, string> $columns The list table columns.
+		 * @return array<string, string>
+		 */
+		public function addAltTextColumn(array $columns): array
+		{
+			$label = __('Alt text', 'shp-mu-sidealong');
+			$result = [];
+
+			foreach ($columns as $key => $title) {
+				$result[$key] = $title;
+				if ('title' === $key) {
+					$result['shp_alt_text'] = $label;
+				}
+			}
+
+			if (!isset($result['shp_alt_text'])) {
+				$result['shp_alt_text'] = $label;
+			}
+
+			return $result;
+		}
+
+		/**
+		 * Renders the alt text of an attachment in the media library list view.
+		 * Shows a dash for images without alt text and leaves the cell empty for other file types.
+		 *
+		 * @param string $column_name The name of the column being rendered.
+		 * @param int    $post_id     The attachment ID.
+		 * @return void
+		 */
+		public function renderAltTextColumn(string $column_name, int $post_id): void
+		{
+			if ('shp_alt_text' !== $column_name || !wp_attachment_is_image($post_id)) {
+				return;
+			}
+
+			$alt = get_post_meta($post_id, '_wp_attachment_image_alt', true);
+
+			if (!is_string($alt) || '' === trim($alt)) {
+				echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__('No alt text', 'shp-mu-sidealong') . '</span>';
+				return;
+			}
+
+			echo esc_html($alt);
 		}
 	}
 

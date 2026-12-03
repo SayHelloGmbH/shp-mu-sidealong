@@ -30,6 +30,10 @@ Sidealong adds lightweight, user-aware control over WordPress automatic update s
 
 - **Responsive editing disabled**: Disables responsive editing in the block editor (WordPress 6.8+).
 
+### Media Library Features
+
+- **Alt text column**: Adds an "Alt text" column after the File column in the media library list view. Images without alt text show a dash; other file types leave the cell empty.
+
 ## Usage
 
 - Visit a user profile (your own or another user you can edit).
