@@ -48,6 +48,7 @@ The plugin is updated through WordPress's own plugin updates, from the GitHub re
 - **Versions**: Every version tag in the repository, such as `1.7.0`, is a release. The highest one is offered as the update once it is higher than the installed version. Tags that aren't plain version numbers are ignored; a leading `v` is allowed.
 - **Package**: The update is GitHub's source archive of that tag. The plugin renames the unpacked folder so the update replaces the installed plugin instead of being installed next to it. Development files (`.editorconfig`, `.vscode`, `phpcs.xml`) are left out of the archive by `.gitattributes`.
 - **Checks**: The result is cached for 6 hours, or 1 hour after a failed check. "Check again" on Dashboard → Updates skips the cache. Checks only run in the admin, in cron and in WP-CLI.
+- **Icon**: The update screens show the plugin's own icon from `assets/`.
 - **Plugin row**: On the Plugins screen, the plugin links to its GitHub repository instead of a "View details" popup.
 
 ### GitHub token (optional)
@@ -106,6 +107,8 @@ Strings use the `shp-sidealong` text domain. Translation files go in `shp-sideal
 
 - `shp-sidealong.php` — main plugin file.
 - `src/Updater.php` — updates the plugin from GitHub.
+- `assets/icon.svg`, `assets/icon-128x128.png`, `assets/icon-256x256.png` — the plugin icon shown on the update screens. The handshake is the "handshake" icon from [Lucide](https://lucide.dev) (ISC licence).
+- `.github/workflows/release.yml` — attaches `shp-sidealong.zip` to a GitHub Release for each version tag.
 - `.gitattributes` — leaves development files out of the update packages.
 
 ## Requirements

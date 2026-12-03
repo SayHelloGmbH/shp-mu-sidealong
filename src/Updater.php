@@ -103,7 +103,11 @@ class Updater
 			'url' => $this->getPluginData('PluginURI'),
 			'package' => $info['package'],
 			'requires_php' => $this->getPluginData('RequiresPHP'),
-			'icons' => [],
+			'icons' => [
+				'1x' => plugins_url('assets/icon-128x128.png', $this->file),
+				'2x' => plugins_url('assets/icon-256x256.png', $this->file),
+				'svg' => plugins_url('assets/icon.svg', $this->file),
+			],
 			'banners' => [],
 		];
 	}
