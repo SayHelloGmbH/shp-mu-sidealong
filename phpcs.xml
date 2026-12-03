@@ -13,6 +13,7 @@
 	<rule ref="PSR2">
 		<exclude name="Generic.WhiteSpace.DisallowTabIndent"/>
 		<exclude name="Generic.Files.LineLength.TooLong"/>
+		<exclude name="PSR1.Files.SideEffects.FoundWithSymbols"/>
 	</rule>
 
 	<!-- Custom Rules -->

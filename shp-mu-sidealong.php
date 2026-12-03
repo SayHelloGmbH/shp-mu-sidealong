@@ -1,26 +1,26 @@
 <?php
 /*
  * Plugin Name:       Say Hello: Sidealong
+ * Plugin URI:        https://github.com/SayHelloGmbH/shp-mu-sidealong
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
  * Version:           1.6.1
+ * Requires PHP:      8.0
  * Text Domain:       shp-mu-sidealong
+ * Update URI:        https://github.com/SayHelloGmbH/shp-mu-sidealong
  */
 
 declare(strict_types=1);
 
-// A single-file mu-plugin must both declare its class and run it.
-// phpcs:disable PSR1.Files.SideEffects.FoundWithSymbols
+namespace SayHello\Sidealong;
 
-namespace SayHello\MustUse;
+defined('ABSPATH') || exit;
 
-// Ensure automatic core updates are disabled unless explicitly set.
 if (!defined('WP_AUTO_UPDATE_CORE')) {
 	define('WP_AUTO_UPDATE_CORE', false);
 }
 
-// Disallow the WP Admin file editor by default
 if (!defined('DISALLOW_FILE_EDIT')) {
 	define('DISALLOW_FILE_EDIT', true);
 }
@@ -69,7 +69,7 @@ if (!class_exists(Sidealong::class)) {
 		 */
 		public function loadTextdomain(): void
 		{
-			load_muplugin_textdomain('shp-mu-sidealong', basename(__DIR__) . '/languages');
+			load_plugin_textdomain('shp-mu-sidealong', false, basename(__DIR__) . '/languages');
 		}
 
 		/**
@@ -314,5 +314,11 @@ if (!class_exists(Sidealong::class)) {
 		}
 	}
 
+	require_once __DIR__ . '/src/Updater.php';
+
 	(new Sidealong())->run();
+
+	if (is_admin() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
+		(new Updater(__FILE__))->run();
+	}
 }

@@ -1,66 +1,87 @@
-# Sidealong (mu-plugin)
+# Say Hello: Sidealong
 
 ## Purpose
 
-Sidealong adds lightweight, user-aware control over WordPress automatic update settings. It gives each user the choice to reveal or hide update controls in the admin, while keeping access protected by capability checks.
+Sidealong is the plugin Say Hello installs on the WordPress websites it looks after. It gives each user the choice to show or hide automatic update controls in the admin, keeps update notices out of the way, and adds a few small improvements to the admin screens. It updates itself from its GitHub repository.
 
-## Current features
+## Features
 
-- Delivers Sidealong functionality as a WordPress must-use plugin.
-- Lets each user opt in to display automatic update controls in their profile.
-- Saves the preference securely with nonce verification.
-- Hides or blocks automatic-update UI/actions for users who do not opt in.
-- Respects WordPress capability checks for `update_core`, `update_plugins`, and `update_themes`.
-- Runs automatically when placed in `wp-content/mu-plugins/`.
+### Update controls
 
-### Update Control Features
+- **Opt-in per user**: Each user can choose on their profile whether to see automatic update controls. The setting is saved with nonce verification.
+- **Capability check**: Controls are only shown to users who have opted in and have `update_core`, `update_plugins` or `update_themes`.
+- **Plugin auto-updates**: Hides the "Enable automatic updates" toggle for plugins from users who haven't opted in.
+- **Theme auto-updates**: Hides the "Enable automatic updates" toggle for themes from users who haven't opted in.
+- **Core updates display**: Hides the core auto-update status on the Updates screen (`update-core.php`) from users who haven't opted in.
+- **Core update settings**: Blocks the `core-major-auto-updates-settings` action for users who haven't opted in.
+- **AJAX toggle blocking**: Rejects AJAX requests to toggle automatic updates (`wp_ajax_toggle_auto_updates`) from users who haven't opted in.
 
-- **Plugin auto-updates**: Filters the "Enable automatic updates" toggle for plugins, hiding it from users who haven't opted in.
-- **Theme auto-updates**: Filters the "Enable automatic updates" toggle for themes, hiding it from users who haven't opted in.
-- **Core updates display**: Hides core update status indicators on the `update-core.php` page for unauthorized users.
-- **Core update settings**: Blocks users from accessing the "Core Major Auto-Updates Settings" page (`core-major-auto-updates-settings` action) if they haven't opted in.
-- **AJAX toggle interception**: Intercepts and blocks AJAX requests to toggle automatic updates (`wp_ajax_toggle_auto_updates`) for unauthorized users.
+### Update notifications
 
-### Update Notification Features
+- **Update nag removal**: Hides the WordPress update nag in the admin, on single sites and multisite networks.
+- **Admin bar**: Removes the "Updates" and WordPress logo items from the admin bar for all users.
 
-- **Update nag removal**: Hides the WordPress update nag notification from the admin area (both single site and multisite).
-- **Admin bar updates node**: Removes the "Updates" menu item from the WordPress admin bar for all users.
+### Editor
 
-### Editor Features
+- **Responsive editing disabled**: Disables responsive editing in the block editor.
 
-- **Responsive editing disabled**: Disables responsive editing in the block editor (WordPress 6.8+).
-
-### Media Library Features
+### Media Library
 
 - **Alt text column**: Adds an "Alt text" column after the File column in the media library list view. Images without alt text show a dash; other file types leave the cell empty.
+
+## Installation
+
+1. Put the plugin folder in `wp-content/plugins/shp-mu-sidealong/`, either from a ZIP of a version tag or as a clone of the repository.
+2. On a site with a private repository, add a GitHub token to `wp-config.php` (see [Updates](#updates)).
+3. Activate the plugin. On a multisite network, activate it network-wide.
 
 ## Usage
 
 - Visit a user profile (your own or another user you can edit).
-- Toggle the "Show automatic update controls" checkbox and save.
-- Users who opt in will see automatic update controls if they also have update capabilities.
-- Users who opt out will not see automatic update toggles, status indicators, or nag messages related to updates.
+- Tick or untick "Show automatic update controls" and save.
+- Users who opt in see automatic update controls if they also have an update capability.
+- Users who don't opt in see no automatic update toggles or status.
 
-## Security
+## Updates
 
-- The plugin uses a nonce to protect the profile setting save.
-- It checks WordPress capabilities before exposing controls.
-- Multiple layers of protection prevent unauthorized access:
-  - Profile setting check (must opt in)
-  - WordPress capability check (must have `update_core`, `update_plugins`, or `update_themes`)
-  - Nonce verification for settings form
-  - Direct action and AJAX request blocking
+The plugin is updated through WordPress's own plugin updates, from the GitHub repository in its `Update URI` header: <https://github.com/SayHelloGmbH/shp-mu-sidealong>.
+
+- **Versions**: Every version tag in the repository, such as `1.7.0`, is a release. The highest one is offered as the update once it is higher than the installed version. Tags that aren't plain version numbers are ignored; a leading `v` is allowed.
+- **Package**: The update is GitHub's source archive of that tag. The plugin renames the unpacked folder so the update replaces the installed plugin instead of being installed next to it. Development files (`.editorconfig`, `.vscode`, `phpcs.xml`) are left out of the archive by `.gitattributes`.
+- **Checks**: The result is cached for 6 hours, or 1 hour after a failed check. "Check again" on Dashboard → Updates skips the cache. Checks only run in the admin, in cron and in WP-CLI.
+- **Plugin row**: On the Plugins screen, the plugin links to its GitHub repository instead of a "View details" popup.
+
+### GitHub token
+
+The repository is private, so each site needs a GitHub token that can read it. Add it to `wp-config.php`:
+
+```php
+define('SHP_SIDEALONG_GITHUB_TOKEN', 'github_pat_…');
+```
+
+- Use a fine-grained personal access token limited to this repository, with read-only "Contents" permission.
+- The token is only sent to this repository's GitHub API URLs (`https://api.github.com/repos/SayHelloGmbH/shp-mu-sidealong/…`).
+- Without a token, no update is found for a private repository. Unauthenticated requests are also limited by GitHub to 60 an hour per IP address, which shared hosting can reach.
+
+### Releasing a new version
+
+The repository uses git flow, with `main` for releases and `develop` for ongoing work.
+
+1. `git flow release start X.Y.Z` (or `git flow hotfix start X.Y.Z` for a fix to a release).
+2. Change the `Version:` header in `shp-mu-sidealong.php` to `X.Y.Z` and commit it.
+3. `git flow release finish X.Y.Z` (or `git flow hotfix finish X.Y.Z`).
+4. `git push origin main develop --tags`.
+
+Sites see the new version at their next update check.
 
 ## Configuration
 
-### Default Constants
+### Default constants
 
-The plugin automatically sets two WordPress constants if not already defined:
+The plugin sets two WordPress constants if they aren't already defined:
 
-- `WP_AUTO_UPDATE_CORE` (defaults to `false`) — Disables automatic core updates unless explicitly enabled elsewhere.
-- `DISALLOW_FILE_EDIT` (defaults to `true`) — Disables the WordPress file editor in the admin.
-
-No additional configuration is required beyond placing the plugin in `wp-content/mu-plugins/`.
+- `WP_AUTO_UPDATE_CORE` (defaults to `false`) — Disables automatic core updates unless enabled elsewhere.
+- `DISALLOW_FILE_EDIT` (defaults to `true`) — Disables the plugin and theme file editors in the admin.
 
 ### Permission checks
 
@@ -70,10 +91,24 @@ The plugin checks permissions directly rather than through the WP Abilities API.
 
 Strings use the `shp-mu-sidealong` text domain. Translation files go in `shp-mu-sidealong/languages/` (e.g. `shp-mu-sidealong-de_DE.mo`).
 
+## Security
+
+- A nonce protects saving the profile setting.
+- Capabilities are checked before any update control is shown or used.
+- Direct requests and AJAX requests to change automatic updates are blocked for users who haven't opted in.
+- Update packages are only downloaded from this repository on GitHub, and the GitHub token is never sent anywhere else.
+
+## Development
+
+- `phpcs --standard=phpcs.xml shp-mu-sidealong.php src` checks the coding standard (PSR-2 with tabs).
+- `phpstan analyse -l max shp-mu-sidealong.php src` runs static analysis.
+
 ## Files
 
-- `shp-mu-sidealong.php` — main mu-plugin file.
+- `shp-mu-sidealong.php` — main plugin file.
+- `src/Updater.php` — updates the plugin from GitHub.
+- `.gitattributes` — leaves development files out of the update packages.
 
-## License
+## Requirements
 
-See the project root for licensing information.
+- PHP 8.0 or later.
