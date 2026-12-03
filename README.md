@@ -32,8 +32,7 @@ Sidealong is the plugin Say Hello installs on the WordPress websites it looks af
 ## Installation
 
 1. Put the plugin folder in `wp-content/plugins/shp-mu-sidealong/`, either from a ZIP of a version tag or as a clone of the repository.
-2. On a site with a private repository, add a GitHub token to `wp-config.php` (see [Updates](#updates)).
-3. Activate the plugin. On a multisite network, activate it network-wide.
+2. Activate the plugin. On a multisite network, activate it network-wide.
 
 ## Usage
 
@@ -51,17 +50,17 @@ The plugin is updated through WordPress's own plugin updates, from the GitHub re
 - **Checks**: The result is cached for 6 hours, or 1 hour after a failed check. "Check again" on Dashboard → Updates skips the cache. Checks only run in the admin, in cron and in WP-CLI.
 - **Plugin row**: On the Plugins screen, the plugin links to its GitHub repository instead of a "View details" popup.
 
-### GitHub token
+### GitHub token (optional)
 
-The repository is private, so each site needs a GitHub token that can read it. Add it to `wp-config.php`:
+The repository is public, so no token is needed. GitHub limits requests without a token to 60 an hour per IP address; the cache keeps each site far below that, but on shared hosting other sites on the same server count towards the same limit. If update checks fail because of it, add a token to `wp-config.php`:
 
 ```php
 define('SHP_SIDEALONG_GITHUB_TOKEN', 'github_pat_…');
 ```
 
-- Use a fine-grained personal access token limited to this repository, with read-only "Contents" permission.
+- A fine-grained personal access token with no extra permissions is enough for a public repository. It raises the limit to 5,000 requests an hour.
 - The token is only sent to this repository's GitHub API URLs (`https://api.github.com/repos/SayHelloGmbH/shp-mu-sidealong/…`).
-- Without a token, no update is found for a private repository. Unauthenticated requests are also limited by GitHub to 60 an hour per IP address, which shared hosting can reach.
+- If the repository is ever made private again, the token needs read-only "Contents" permission for it, and every site needs one.
 
 ### Releasing a new version
 
@@ -96,7 +95,7 @@ Strings use the `shp-mu-sidealong` text domain. Translation files go in `shp-mu-
 - A nonce protects saving the profile setting.
 - Capabilities are checked before any update control is shown or used.
 - Direct requests and AJAX requests to change automatic updates are blocked for users who haven't opted in.
-- Update packages are only downloaded from this repository on GitHub, and the GitHub token is never sent anywhere else.
+- Update packages are only downloaded from this repository on GitHub, and a GitHub token, if set, is never sent anywhere else.
 
 ## Development
 
