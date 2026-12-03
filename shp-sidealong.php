@@ -1,14 +1,14 @@
 <?php
 /*
  * Plugin Name:       Say Hello: Sidealong
- * Plugin URI:        https://github.com/SayHelloGmbH/shp-mu-sidealong
+ * Plugin URI:        https://github.com/SayHelloGmbH/shp-sidealong
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.7.0
+ * Version:           1.8.0
  * Requires PHP:      8.0
- * Text Domain:       shp-mu-sidealong
- * Update URI:        https://github.com/SayHelloGmbH/shp-mu-sidealong
+ * Text Domain:       shp-sidealong
+ * Update URI:        https://github.com/SayHelloGmbH/shp-sidealong
  */
 
 declare(strict_types=1);
@@ -69,7 +69,7 @@ if (!class_exists(Sidealong::class)) {
 		 */
 		public function loadTextdomain(): void
 		{
-			load_plugin_textdomain('shp-mu-sidealong', false, basename(__DIR__) . '/languages');
+			load_plugin_textdomain('shp-sidealong', false, basename(__DIR__) . '/languages');
 		}
 
 		/**
@@ -86,11 +86,11 @@ if (!class_exists(Sidealong::class)) {
 
 			wp_nonce_field(self::AUTOUPDATE_NONCE_ACTION, self::AUTOUPDATE_NONCE_NAME);
 			?>
-			<h2><?php esc_html_e('Automatic update controls', 'shp-mu-sidealong'); ?></h2>
+			<h2><?php esc_html_e('Automatic update controls', 'shp-sidealong'); ?></h2>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row">
-						<?php esc_html_e('Show automatic update controls', 'shp-mu-sidealong'); ?>
+						<?php esc_html_e('Show automatic update controls', 'shp-sidealong'); ?>
 					</th>
 					<td>
 						<label for="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>">
@@ -100,7 +100,7 @@ if (!class_exists(Sidealong::class)) {
 								id="<?php echo esc_attr(self::AUTOUPDATE_USER_META_KEY); ?>"
 								value="1"
 								<?php checked($this->userShowsControls($user->ID)); ?> />
-							<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.', 'shp-mu-sidealong'); ?>
+							<?php esc_html_e('Allow this user to see and use automatic update controls in WordPress admin.', 'shp-sidealong'); ?>
 						</label>
 					</td>
 				</tr>
@@ -197,7 +197,7 @@ if (!class_exists(Sidealong::class)) {
 				return;
 			}
 
-			wp_die(esc_html__('Sorry, you are not allowed to manage automatic update controls.', 'shp-mu-sidealong'), 403);
+			wp_die(esc_html__('Sorry, you are not allowed to manage automatic update controls.', 'shp-sidealong'), 403);
 		}
 
 		/**
@@ -213,7 +213,7 @@ if (!class_exists(Sidealong::class)) {
 			}
 
 			wp_send_json_error(
-				['error' => __('Sorry, you are not allowed to manage automatic updates.', 'shp-mu-sidealong')],
+				['error' => __('Sorry, you are not allowed to manage automatic updates.', 'shp-sidealong')],
 				403
 			);
 		}
@@ -272,7 +272,7 @@ if (!class_exists(Sidealong::class)) {
 		 */
 		public function addAltTextColumn(array $columns): array
 		{
-			$label = __('Alt text', 'shp-mu-sidealong');
+			$label = __('Alt text', 'shp-sidealong');
 			$result = [];
 
 			foreach ($columns as $key => $title) {
@@ -306,7 +306,7 @@ if (!class_exists(Sidealong::class)) {
 			$alt = get_post_meta($post_id, '_wp_attachment_image_alt', true);
 
 			if (!is_string($alt) || '' === trim($alt)) {
-				echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__('No alt text', 'shp-mu-sidealong') . '</span>';
+				echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__('No alt text', 'shp-sidealong') . '</span>';
 				return;
 			}
 

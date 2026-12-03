@@ -11,7 +11,7 @@ defined('ABSPATH') || exit;
  * WordPress's own plugin update system.
  *
  * The repository is read from the plugin's "Update URI" header, e.g.
- * https://github.com/SayHelloGmbH/shp-mu-sidealong. Every version tag in it
+ * https://github.com/SayHelloGmbH/shp-sidealong. Every version tag in it
  * (such as "1.7.0", as git flow creates them) is a release: the highest one is
  * offered as the update, and its source archive is the update package.
  */
@@ -147,7 +147,7 @@ class Updater
 	 * Installs the update into this plugin's own folder.
 	 *
 	 * GitHub names the folder in its source archives after the owner, repository
-	 * and commit, e.g. "SayHelloGmbH-shp-mu-sidealong-1a2b3c4". WordPress
+	 * and commit, e.g. "SayHelloGmbH-shp-sidealong-1a2b3c4". WordPress
 	 * installs a plugin into a folder named after the one in its ZIP file, so
 	 * without this the update would be installed as a second, separate plugin
 	 * and this one would be deactivated.
@@ -175,7 +175,7 @@ class Updater
 		if (!$wp_filesystem instanceof \WP_Filesystem_Base || !$wp_filesystem->move($source, $expected, true)) {
 			return new \WP_Error(
 				'shp_sidealong_rename_failed',
-				__('The update could not be moved into the plugin folder.', 'shp-mu-sidealong')
+				__('The update could not be moved into the plugin folder.', 'shp-sidealong')
 			);
 		}
 
@@ -361,7 +361,7 @@ class Updater
 	/**
 	 * Gets the base URL of the repository in the GitHub API.
 	 *
-	 * @return string The URL, e.g. "https://api.github.com/repos/SayHelloGmbH/shp-mu-sidealong".
+	 * @return string The URL, e.g. "https://api.github.com/repos/SayHelloGmbH/shp-sidealong".
 	 */
 	private function getApiBase(): string
 	{
@@ -386,7 +386,7 @@ class Updater
 	}
 
 	/**
-	 * Gets the plugin's basename, e.g. "shp-mu-sidealong/shp-mu-sidealong.php".
+	 * Gets the plugin's basename, e.g. "shp-sidealong/shp-sidealong.php".
 	 *
 	 * @return string The basename.
 	 */
