@@ -45,6 +45,12 @@ The Comments item is also removed from the admin bar whenever "Allow people to s
 
 - **Alt text column**: Adds an "Alt text" column after the File column in the media library list view. Images without alt text show a dash; other file types leave the cell empty.
 
+### Translations
+
+The plugin is translated into German for Germany (`de_DE`, `de_DE_formal`) and Switzerland (`de_CH`, `de_CH_informal`), and into French (`fr_FR`). The files are in `languages/`: `shp-sidealong.pot` is the template, and each locale has a `.po` source with the `.mo` and `.l10n.php` files WordPress loads.
+
+To update them after changing strings, regenerate the template with `wp i18n make-pot . languages/shp-sidealong.pot --domain=shp-sidealong --exclude=.github,.vscode`, update the `.po` files, then run `wp i18n make-mo languages` and `wp i18n make-php languages`.
+
 ## Installation
 
 1. Put the plugin folder in `wp-content/plugins/shp-sidealong/`, either from a ZIP of a version tag or as a clone of the repository.
