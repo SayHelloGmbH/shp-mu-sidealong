@@ -1,0 +1,101 @@
+# Copyright (C) 2026 Say Hello GmbH
+# This file is distributed under the same license as the Say Hello: Sidealong plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-04T12:14:37+00:00\n"
+"Project-Id-Version: Say Hello: Sidealong 1.11.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shp-sidealong\n"
+"X-Domain: shp-sidealong\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: shp-sidealong.php:3
+msgid "Say Hello: Sidealong"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: shp-sidealong.php:4
+msgid "https://github.com/SayHelloGmbH/shp-sidealong"
+msgstr ""
+
+#. Description of the plugin
+#: shp-sidealong.php:5
+msgid "Adds Sidealong functionality to the website."
+msgstr ""
+
+#. Author of the plugin
+#: shp-sidealong.php:6
+msgid "Say Hello GmbH"
+msgstr ""
+
+#. Author URI of the plugin
+#: shp-sidealong.php:7
+msgid "https://sayhello.ch/"
+msgstr ""
+
+#: shp-sidealong.php:91
+msgid "Automatic update controls"
+msgstr ""
+
+#: shp-sidealong.php:95
+msgid "Show automatic update controls"
+msgstr ""
+
+#: shp-sidealong.php:105
+msgid "Allow this user to see and use automatic update controls in WordPress admin."
+msgstr ""
+
+#: shp-sidealong.php:202
+msgid "Sorry, you are not allowed to manage automatic update controls."
+msgstr ""
+
+#: shp-sidealong.php:218
+msgid "Sorry, you are not allowed to manage automatic updates."
+msgstr ""
+
+#: shp-sidealong.php:279
+msgid "Alt text"
+msgstr ""
+
+#: shp-sidealong.php:313
+msgid "No alt text"
+msgstr ""
+
+#: src/Comments.php:92
+#: src/Comments.php:138
+msgid "Suppress comments"
+msgstr ""
+
+#: src/Comments.php:146
+msgid "Completely suppress comments throughout the website"
+msgstr ""
+
+#: src/Comments.php:149
+msgid "Closes comments and pingbacks on all content, including older posts that still allow them, and hides existing comments without deleting them. New comments are refused, whether they come from the comment form, the REST API, XML-RPC or other plugins. Comment feeds are switched off, and the Comments menu, the Comments item in the toolbar, the comment widgets and the comment counts are removed from the admin. This works independently of “Allow people to submit comments on new posts” above. Untick it to restore everything."
+msgstr ""
+
+#. translators: %s: Link to Say Hello client solutions.
+#: src/Comments.php:155
+#, php-format
+msgid "This option is added by %s."
+msgstr ""
+
+#: src/Comments.php:156
+msgid "Say Hello client solutions"
+msgstr ""
+
+#: src/Comments.php:189
+#: src/Comments.php:204
+#: src/Comments.php:255
+msgid "Comments are disabled on this website."
+msgstr ""
+
+#: src/Updater.php:182
+msgid "The update could not be moved into the plugin folder."
+msgstr ""
