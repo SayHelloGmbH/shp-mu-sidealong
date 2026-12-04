@@ -317,9 +317,11 @@ if (!class_exists(Sidealong::class)) {
 		}
 	}
 
+	require_once __DIR__ . '/src/Comments.php';
 	require_once __DIR__ . '/src/Updater.php';
 
 	(new Sidealong())->run();
+	(new Comments())->run();
 
 	if (is_admin() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
 		(new Updater(__FILE__))->run();
