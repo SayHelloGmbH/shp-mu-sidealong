@@ -21,6 +21,18 @@ Sidealong is the plugin Say Hello installs on the WordPress websites it looks af
 - **Update nag removal**: Hides the WordPress update nag in the admin, on single sites and multisite networks.
 - **Admin bar**: Removes the "Updates", WordPress logo and "Edit site" (Site Editor) items from the admin bar for all users.
 
+### Comments
+
+Settings → Discussion gets a "Suppress comments" checkbox, noted there as added by Say Hello client solutions. When it is ticked, commenting is suppressed throughout the website (adapted from [shp-suppress-comments](https://github.com/SayHelloGmbH/shp-suppress-comments)). It is independent of WordPress's own "Allow people to submit comments on new posts" setting. Unticking it restores everything; no comments are deleted.
+
+- **Closed everywhere**: Comments and pings are closed on all posts, including older posts that still allowed them, and existing comments are hidden.
+- **Post types**: Removes comment and trackback support from every post type, so the Discussion panel, comment meta boxes and Comments column disappear.
+- **Submissions blocked**: Comments sent through the comment form are stopped, and comments added with `wp_new_comment()` are rejected and not saved.
+- **APIs and feeds**: Removes the REST API comment endpoints and the XML-RPC comment methods, and blocks comment feeds and their links.
+- **Admin**: Removes the Comments menu, the Comments item in the admin bar, the dashboard's Recent Comments widget and its comment counts, and the Recent Comments widget. The Discussion settings screen stays, so the option can be switched off again.
+
+The Comments item is also removed from the admin bar whenever "Allow people to submit comments on new posts" is switched off, even if comments aren't suppressed.
+
 ### Editor
 
 - **Responsive editing disabled**: Disables responsive editing in the block editor.

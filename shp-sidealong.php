@@ -5,7 +5,7 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.10.0
+ * Version:           1.11.0
  * Requires PHP:      8.0
  * Text Domain:       shp-sidealong
  * Update URI:        https://github.com/SayHelloGmbH/shp-sidealong
@@ -317,9 +317,11 @@ if (!class_exists(Sidealong::class)) {
 		}
 	}
 
+	require_once __DIR__ . '/src/Comments.php';
 	require_once __DIR__ . '/src/Updater.php';
 
 	(new Sidealong())->run();
+	(new Comments())->run();
 
 	if (is_admin() || wp_doing_cron() || (defined('WP_CLI') && WP_CLI)) {
 		(new Updater(__FILE__))->run();
