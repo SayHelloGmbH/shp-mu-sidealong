@@ -5,7 +5,7 @@
  * Description:       Adds Sidealong functionality to the website.
  * Author:            Say Hello GmbH
  * Author URI:        https://sayhello.ch/
- * Version:           1.9.0
+ * Version:           1.10.0
  * Requires PHP:      8.0
  * Text Domain:       shp-sidealong
  * Update URI:        https://github.com/SayHelloGmbH/shp-sidealong
@@ -254,7 +254,8 @@ if (!class_exists(Sidealong::class)) {
 		}
 
 		/**
-		 * Removes the Updates and WordPress logo items from the admin bar.
+		 * Removes the Updates, WordPress logo and "Edit site" (Site Editor) items
+		 * from the admin bar.
 		 *
 		 * @param \WP_Admin_Bar $wp_admin_bar The admin bar instance.
 		 * @return void
@@ -263,6 +264,7 @@ if (!class_exists(Sidealong::class)) {
 		{
 			$wp_admin_bar->remove_node('updates');
 			$wp_admin_bar->remove_node('wp-logo');
+			$wp_admin_bar->remove_node('site-editor');
 		}
 
 		/**

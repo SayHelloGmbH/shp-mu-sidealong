@@ -19,7 +19,7 @@ Sidealong is the plugin Say Hello installs on the WordPress websites it looks af
 ### Update notifications
 
 - **Update nag removal**: Hides the WordPress update nag in the admin, on single sites and multisite networks.
-- **Admin bar**: Removes the "Updates" and WordPress logo items from the admin bar for all users.
+- **Admin bar**: Removes the "Updates", WordPress logo and "Edit site" (Site Editor) items from the admin bar for all users.
 
 ### Editor
 
